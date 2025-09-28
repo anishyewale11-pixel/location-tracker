@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Location Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Location Tracker</h1>
+            <p class="header-subtitle">Share and track locations with consent-based privacy</p>
+        </header>
+
+        <div class="privacy-notice">
+            <div class="status status--info">
+                <span>🔒 Privacy First: Location sharing requires explicit user consent. No data is stored permanently.</span>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <!-- Share Location Section -->
+            <div class="card section-card">
+                <div class="card__header">
+                    <h2>📍 Share Your Location</h2>
+                    <p>Generate a room ID to share your live location</p>
+                </div>
+                <div class="card__body">
+                    <div class="status-display">
+                        <div class="permission-status">
+                            <span class="status-label">Permission:</span>
+                            <span id="permission-status" class="status status--info">Not Requested</span>
+                        </div>
+                        <div class="sharing-status">
+                            <span class="status-label">Sharing:</span>
+                            <span id="sharing-status" class="status status--info">Inactive</span>
+                        </div>
+                    </div>
+
+                    <div class="action-area">
+                        <button id="share-location-btn" class="btn btn--primary btn--full-width">
+                            Share Location
+                        </button>
+                        <button id="stop-sharing-btn" class="btn btn--secondary btn--full-width hidden">
+                            Stop Sharing
+                        </button>
+                    </div>
+
+                    <div id="room-info" class="room-info hidden">
+                        <div class="room-id-display">
+                            <label class="form-label">Share this Room ID:</label>
+                            <div class="room-id-container">
+                                <input type="text" id="room-id-display" class="form-control room-id-input" readonly>
+                                <button id="copy-room-id" class="btn btn--outline btn--sm">Copy</button>
+                            </div>
+                        </div>
+                        <div class="viewer-count">
+                            <span id="viewer-count">0</span> viewer(s) connected
+                        </div>
+                        <div class="current-location">
+                            <small id="current-coords">Waiting for location...</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Track Location Section -->
+            <div class="card section-card">
+                <div class="card__header">
+                    <h2>🎯 Track Location</h2>
+                    <p>Enter a room ID to track someone's live location</p>
+                </div>
+                <div class="card__body">
+                    <div class="status-display">
+                        <div class="connection-status">
+                            <span class="status-label">Connection:</span>
+                            <span id="connection-status" class="status status--info">Disconnected</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="room-id-input" class="form-label">Room ID</label>
+                        <input type="text" id="room-id-input" class="form-control" placeholder="Enter 6-digit room ID" maxlength="6">
+                    </div>
+
+                    <div class="action-area">
+                        <button id="connect-btn" class="btn btn--primary btn--full-width">
+                            Connect to Room
+                        </button>
+                        <button id="disconnect-btn" class="btn btn--secondary btn--full-width hidden">
+                            Disconnect
+                        </button>
+                    </div>
+
+                    <div id="tracking-info" class="tracking-info hidden">
+                        <div class="last-update">
+                            <small>Last update: <span id="last-update">Never</span></small>
+                        </div>
+                        <div class="tracked-location">
+                            <small id="tracked-coords">No location data</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Section -->
+        <div class="map-section">
+            <div class="card">
+                <div class="card__header">
+                    <h3>🗺️ Live Location Map</h3>
+                    <div class="map-status">
+                        <span id="map-status" class="status status--info">Ready</span>
+                    </div>
+                </div>
+                <div class="card__body p-0">
+                    <div id="map" class="map-container"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toast-container" class="toast-container"></div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
